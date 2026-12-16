@@ -55,9 +55,10 @@ android {
 
 // Same approach as the reference app: the web game is the single source of truth.
 tasks.register('copyGamePage', Copy) {
-    from(rootProject.file('../index.html'))
+    from(rootProject.file('..')) {
+        include 'index.html', 'questions.js'
+    }
     into(layout.projectDirectory.dir('src/main/assets'))
-    rename { 'index.html' }
 }
 
 tasks.named('preBuild').configure {

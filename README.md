@@ -4,7 +4,7 @@
 
 ### لعبة الصراحة والأسئلة للصحاب والقعدة
 
-200 كرت في 5 مراحل: كسر الجليد، صراحة ومواقف، مين فينا؟، لو خيروك، وتحديات وأحكام.
+396 كرت في 5 مراحل: كسر الجليد، صراحة ومواقف، مين فينا؟، لو خيروك، وتحديات وأحكام.
 
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#)
@@ -45,12 +45,12 @@
 
 | # | المرحلة | الوصف | عدد الكروت |
 |:-:|---|---|:-:|
-| 1 | 🧊 كسر الجليد | خفيف ومضحك | 40 |
-| 2 | 🎭 صراحة ومواقف | جاوب بصراحة | 40 |
-| 3 | 🗳️ مين فينا؟ | تصويت القعدة | 40 |
-| 4 | ⚖️ لو خيروك | قرارات صعبة | 40 |
-| 5 | 🔥 تحديات وأحكام | جرأة وتنفيذ | 40 |
-| | **الإجمالي** | | **200** |
+| 1 | 🧊 كسر الجليد | خفيف ومضحك | 83 |
+| 2 | 🎭 صراحة ومواقف | جاوب بصراحة | 78 |
+| 3 | 🗳️ مين فينا؟ | تصويت القعدة | 78 |
+| 4 | ⚖️ لو خيروك | قرارات صعبة | 79 |
+| 5 | 🔥 تحديات وأحكام | جرأة وتنفيذ | 78 |
+| | **الإجمالي** | | **396** |
 
 ## 🚀 التشغيل المحلي / Local Development
 
@@ -88,7 +88,8 @@ cd android
 
 ```
 Al-Lamma-Game/
-├── index.html            # اللعبة كاملة (HTML + CSS + JS + بنك الأسئلة)
+├── index.html            # الواجهة والمنطق (HTML + CSS + JS)
+├── questions.js          # بنك الكروت (396 كرت، سهل الإضافة والتعديل)
 ├── releases/
 │   └── Al-Lamma.apk      # نسخة الأندرويد
 └── android/              # مشروع Gradle / Capacitor-less WebView wrapper
@@ -98,7 +99,7 @@ Al-Lamma-Game/
 
 ## 🤝 المساهمة / Contributing
 
-أضيفوا أسئلة جديدة للمراحل المناسبة في `BANK` داخل `index.html`، واتأكدوا إنها مش مكررة وإنها للصحاب والقعدة بس. Add new cards to the `BANK` object in `index.html`, make sure they are not duplicates and fit the friends theme.
+أضيفوا أسئلة جديدة للمراحل المناسبة في `BANK` داخل `questions.js`، واتأكدوا إنها مش مكررة وإنها للصحاب والقعدة بس. Add new cards to the `BANK` object in `questions.js`, make sure they are not duplicates and fit the friends theme.
 
 ## 👤 صاحب المشروع / Author
 

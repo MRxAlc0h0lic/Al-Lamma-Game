@@ -3,41 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="اللمة — لعبة الصراحة والأسئلة للصحاب والقعدة. 200 كرت في 5 مراحل.">
-<meta name="theme-color" content="#0b0a1a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>">
+<meta name="description" content="اللمة — لعبة الصراحة والأسئلة للصحاب والقعدة. 396 كرت في 5 مراحل.">
+<meta name="theme-color" content="#14110e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23d98a5f'/><text x='50' y='68' font-size='54' text-anchor='middle' font-family='Arial'>؟</text></svg>">
 <title>اللمة - لعبة الصراحة والأسئلة للصحاب</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;500;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&family=Tajawal:wght@400;500;700&display=swap');
 
   :root {
-    --bg: #0b0a1a;
-    --glow: rgba(139, 92, 246, .45);
-    --surface: rgba(255, 255, 255, .06);
-    --surface2: #17112e;
-    --line: rgba(255, 255, 255, .12);
-    --text: #f5f2ff;
-    --muted: #a79bd6;
-    --accent: #8b5cf6;
-    --accent2: #f43f8e;
-    --accent3: #22d3ee;
-    --gold: #facc15;
-    --shadow: rgba(0, 0, 0, .5);
+    --bg: #14110e;
+    --panel: #1d1915;
+    --panel2: #26211c;
+    --line: #353029;
+    --text: #f1eae0;
+    --muted: #9b9084;
+    --accent: #d98a5f;
+    --accent-ink: #1b120c;
+    --c: #d98a5f;
+    --radius: 18px;
     color-scheme: dark;
   }
   :root[data-theme="light"] {
-    --bg: #f6f3ff;
-    --glow: rgba(124, 58, 237, .3);
-    --surface: rgba(20, 10, 60, .04);
-    --surface2: #ffffff;
-    --line: rgba(40, 20, 90, .12);
-    --text: #1c1538;
-    --muted: #6b5f95;
-    --accent: #7c3aed;
-    --accent2: #e11d74;
-    --accent3: #0891b2;
-    --gold: #d97706;
-    --shadow: rgba(60, 30, 120, .18);
+    --bg: #f5f0e8;
+    --panel: #fffdf9;
+    --panel2: #efe8dd;
+    --line: #e2d8c9;
+    --text: #2a221b;
+    --muted: #7d7166;
+    --accent: #b5603a;
+    --accent-ink: #ffffff;
     color-scheme: light;
   }
 
@@ -45,385 +39,298 @@
 
   body {
     font-family: 'Tajawal', sans-serif;
-    background:
-      radial-gradient(1100px 600px at 10% -10%, var(--glow), transparent 60%),
-      radial-gradient(900px 500px at 110% 110%, rgba(244, 63, 142, .18), transparent 60%),
-      var(--bg);
+    background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     min-height: 100dvh;
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
     overflow-x: hidden;
-    transition: background .3s, color .3s;
+    transition: background .25s, color .25s;
   }
 
-  /* DECOR */
-  .deco { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  .deco span { position: fixed; opacity: 0; animation: floatUp linear infinite; }
-  @keyframes floatUp {
-    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-    10%, 90% { opacity: .08; }
-    100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
-  }
+  button { font-family: inherit; }
 
-  .topbar { position: fixed; top: 14px; left: 14px; display: flex; gap: 10px; z-index: 30; }
-  .iconbtn {
-    width: 44px; height: 44px; border-radius: 50%;
-    border: 1px solid var(--line); background: var(--surface2); color: var(--text);
-    cursor: pointer; font-size: 1.1rem; box-shadow: 0 6px 18px var(--shadow);
-    transition: transform .2s;
-  }
-  .iconbtn:hover { transform: scale(1.08); }
-
-  /* SCREENS */
+  /* ── SCREENS ── */
   .screen {
-    display: none; position: relative; z-index: 1;
-    width: 100%; max-width: 480px; margin: 0 auto;
-    padding: 72px 18px 36px;
-    flex-direction: column; align-items: center;
+    display: none;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    padding: 20px 18px 28px;
+    flex-direction: column;
   }
-  .screen.active { display: flex; animation: screenIn .5s cubic-bezier(.2, .8, .2, 1); }
-  @keyframes screenIn { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+  .screen.active { display: flex; animation: fadeUp .35s ease-out; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-  /* HERO */
-  .hero { text-align: center; margin: 4px 0 22px; }
-  .mark {
-    width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 26px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    display: grid; place-items: center; font-size: 2.4rem;
-    box-shadow: 0 14px 40px var(--glow);
-    animation: bob 3.2s ease-in-out infinite;
+  /* ── HEADER ── */
+  .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+  .brand { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.9rem; line-height: 1; }
+  .brand-sub { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+  .icons { display: flex; gap: 8px; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--panel);
+    color: var(--text); cursor: pointer; font-size: 1rem;
+    display: grid; place-items: center; transition: border-color .2s;
   }
-  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
-  .title {
-    font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 3.4rem; line-height: 1;
-    background: linear-gradient(90deg, var(--gold), var(--accent2), var(--accent3), var(--gold));
-    background-size: 300% auto;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: shine 6s linear infinite;
-  }
-  @keyframes shine { to { background-position: 300% center; } }
-  .tagline { color: var(--muted); margin-top: 8px; font-size: 1rem; }
+  .icon-btn:hover { border-color: var(--muted); }
 
-  /* PANELS & INPUTS */
-  .panel {
-    width: 100%; background: var(--surface2); border: 1px solid var(--line);
-    border-radius: 24px; padding: 16px; box-shadow: 0 12px 36px var(--shadow); margin-bottom: 18px;
+  .label {
+    font-size: .78rem; font-weight: 700; color: var(--muted);
+    letter-spacing: .4px; margin: 4px 2px 10px;
   }
-  .panel-title { display: flex; justify-content: space-between; align-items: center; font-family: 'Cairo', sans-serif; font-weight: 700; margin-bottom: 10px; }
-  .panel-title small { color: var(--muted); font-weight: 400; }
+
+  /* ── PLAYERS ── */
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 22px; }
   .row { display: flex; gap: 8px; }
   .input {
-    flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--line);
-    color: var(--text); border-radius: 14px; padding: 12px 14px; font: inherit; font-size: 1rem;
-    outline: none; transition: border-color .2s, box-shadow .2s;
+    flex: 1; min-width: 0; background: var(--panel2); border: 1px solid var(--line);
+    color: var(--text); border-radius: 12px; padding: 11px 13px; font: inherit; font-size: 1rem; outline: none;
   }
-  .input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--glow); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; min-height: 32px; }
+  .input:focus { border-color: var(--accent); }
+  .add-btn {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 12px; padding: 0 16px; font-weight: 700; cursor: pointer;
+  }
+  .add-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .chip {
-    display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 12px;
-    border-radius: 999px; font-weight: 700; font-size: .95rem; border: 1px solid var(--line);
-    background: linear-gradient(135deg, rgba(139, 92, 246, .22), rgba(244, 63, 142, .18));
-    animation: pop .35s cubic-bezier(.3, 1.6, .5, 1);
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 5px 5px 11px;
+    border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); font-size: .92rem;
   }
-  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
   .chip button {
-    border: 0; background: var(--surface); color: var(--text); width: 22px; height: 22px;
-    border-radius: 50%; cursor: pointer; font-size: .85rem; line-height: 1;
+    border: 0; background: transparent; color: var(--muted); width: 20px; height: 20px;
+    border-radius: 50%; cursor: pointer; font-size: .8rem; line-height: 1;
   }
-  .hint { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+  .chip button:hover { color: var(--text); }
+  .empty { color: var(--muted); font-size: .88rem; margin-top: 10px; }
 
   .seg {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 12px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px;
+    display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px;
+    background: var(--panel2); border-radius: 12px; padding: 3px;
   }
   .seg button {
-    border: 0; background: transparent; color: var(--muted); padding: 10px; border-radius: 999px;
-    font: inherit; font-weight: 700; cursor: pointer; transition: all .25s;
+    border: 0; background: transparent; color: var(--muted); padding: 9px; border-radius: 9px;
+    font-weight: 700; cursor: pointer; transition: background .2s, color .2s;
   }
-  .seg button.on { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 6px 18px var(--glow); }
+  .seg button.on { background: var(--panel); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
 
-  .section-title {
-    width: 100%; text-align: center; color: var(--muted); font-size: .85rem;
-    letter-spacing: 1px; font-weight: 700; margin: 6px 0 12px;
+  /* ── STAGE LIST ── */
+  .stages { display: flex; flex-direction: column; gap: 8px; }
+  .stage-row {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: start;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 13px 14px; cursor: pointer; color: var(--text); transition: border-color .2s, background .2s;
   }
+  .stage-row:hover { border-color: var(--muted); }
+  .stage-row.on { border-color: var(--c); background: var(--panel2); }
+  .num {
+    width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+    display: grid; place-items: center; font-weight: 700; font-size: .9rem;
+    background: var(--panel2); color: var(--muted);
+  }
+  .stage-row.on .num { background: var(--c); color: #fff; }
+  .stage-info { flex: 1; min-width: 0; }
+  .stage-name { font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 1.02rem; }
+  .stage-tag { color: var(--muted); font-size: .82rem; margin-top: 2px; }
+  .count { color: var(--muted); font-size: .85rem; font-weight: 700; white-space: nowrap; }
 
-  /* CATEGORIES */
-  .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
-  .cat {
-    position: relative; overflow: hidden; text-align: start; cursor: pointer; color: var(--text);
-    background: var(--surface2); border: 1px solid var(--line); border-radius: 20px;
-    padding: 18px 14px 16px; font: inherit;
-    box-shadow: 0 8px 22px var(--shadow); transition: transform .25s, box-shadow .25s;
-  }
-  .cat::before {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(135deg, var(--g1), var(--g2));
-    opacity: 0; transition: opacity .3s;
-  }
-  .cat > *:not(.lv) { position: relative; z-index: 1; }
-  .cat:hover { transform: translateY(-3px); }
-  .cat.on { box-shadow: 0 0 0 2px var(--g1), 0 14px 30px var(--shadow); }
-  .cat.on::before { opacity: .22; }
-  .cat .lv { position: absolute; top: 10px; left: 12px; z-index: 1; font-size: .7rem; color: var(--muted); font-weight: 700; letter-spacing: .5px; }
-  .cat .ic { font-size: 1.9rem; display: block; margin-bottom: 6px; transition: transform .3s; }
-  .cat.on .ic { transform: scale(1.15) rotate(-6deg); }
-  .cat .nm { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1rem; display: block; }
-  .cat .ct { font-size: .8rem; color: var(--muted); margin-top: 2px; display: block; }
-  .cat.wide { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
-  .cat.wide .ic { margin: 0; font-size: 2.2rem; }
-
-  /* BUTTONS */
-  .actions { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; margin-top: 18px; }
+  /* ── BUTTONS ── */
+  .actions { margin-top: auto; padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
   .btn {
-    display: inline-block; text-align: center; text-decoration: none; width: 100%; max-width: 360px;
-    font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.1rem; border: 0; cursor: pointer;
-    border-radius: 999px; padding: 15px 26px; color: #fff;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    box-shadow: 0 12px 30px var(--glow); transition: transform .2s, box-shadow .2s;
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 1.05rem;
+    border: 0; border-radius: 14px; padding: 15px; cursor: pointer;
+    background: var(--accent); color: var(--accent-ink); transition: opacity .2s;
   }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px var(--glow); }
-  .btn:active { transform: scale(.98); }
-  .btn.ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--line); box-shadow: none; font-size: 1rem; font-weight: 700; }
-  .btn.ghost:hover { border-color: var(--accent); }
-  .btn.dl { background: linear-gradient(135deg, #22c55e, #06b6d4); box-shadow: 0 12px 30px rgba(34, 197, 94, .3); }
-
-  .ctrl {
-    background: var(--surface2); border: 1px solid var(--line); color: var(--text);
-    border-radius: 999px; padding: 11px 18px; font: inherit; font-weight: 700; cursor: pointer;
-    display: flex; align-items: center; gap: 6px; transition: all .2s; box-shadow: 0 6px 16px var(--shadow);
+  .btn:hover { opacity: .92; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn.ghost:hover { border-color: var(--muted); opacity: 1; }
+  .link {
+    align-self: center; background: none; border: 0; color: var(--muted); cursor: pointer;
+    font-size: .92rem; text-decoration: none; padding: 6px;
   }
-  .ctrl:hover { border-color: var(--accent); color: var(--accent); }
-  .ctrl.main { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: 0; }
-  .ctrl.main:hover { color: #fff; }
+  .link:hover { color: var(--text); }
 
-  /* GAME */
-  .gbar { width: 100%; height: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
-  .gfill {
-    height: 100%; width: 0; border-radius: 99px;
-    background: linear-gradient(90deg, var(--accent3), var(--accent), var(--accent2));
-    transition: width .6s cubic-bezier(.2, .8, .2, 1);
+  /* ── GAME ── */
+  .game-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .back-btn {
+    background: none; border: 0; color: var(--muted); cursor: pointer; font-weight: 700; font-size: .95rem; padding: 6px 2px;
   }
-  .gtext { width: 100%; display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; margin: 8px 0 14px; gap: 8px; }
-  .stats { display: flex; gap: 12px; margin-bottom: 14px; }
-  .stat {
-    background: var(--surface2); border: 1px solid var(--line); border-radius: 16px;
-    padding: 10px 22px; text-align: center; box-shadow: 0 6px 16px var(--shadow); min-width: 110px;
+  .back-btn:hover { color: var(--text); }
+  .counter { color: var(--muted); font-size: .9rem; font-weight: 700; }
+  .progress { height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; width: 0; background: var(--c); transition: width .4s ease; }
+
+  .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; min-height: 26px; }
+  .stage-chip { font-size: .85rem; font-weight: 700; color: var(--c); }
+  .turn { font-size: .88rem; color: var(--muted); }
+  .turn b { color: var(--text); font-weight: 700; }
+
+  .stage {
+    width: 100%; touch-action: pan-y; perspective: 1200px;
+    user-select: none; -webkit-user-select: none; cursor: pointer;
   }
-  .stat b { display: block; font-family: 'Cairo', sans-serif; font-size: 1.5rem; font-weight: 900; color: var(--accent3); }
-  .stat span { font-size: .8rem; color: var(--muted); }
+  .stage.enter { animation: enter .35s ease-out; }
+  @keyframes enter { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
 
-  .turn {
-    display: none; align-items: center; gap: 8px; margin-bottom: 12px;
-    background: linear-gradient(135deg, var(--gold), var(--accent2)); color: #1a0b2e;
-    font-weight: 900; font-family: 'Cairo', sans-serif; padding: 8px 18px; border-radius: 999px;
-    box-shadow: 0 8px 20px rgba(250, 204, 21, .25);
-  }
-  .turn.show { display: inline-flex; animation: pop .4s cubic-bezier(.3, 1.6, .5, 1); }
-
-  .stage { width: 100%; touch-action: pan-y; perspective: 1200px; user-select: none; -webkit-user-select: none; cursor: pointer; will-change: transform; }
-  .stage.enter { animation: enterCard .45s cubic-bezier(.2, .8, .2, 1); }
-  @keyframes enterCard { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: none; } }
-
-  .card { position: relative; width: 100%; min-height: 410px; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.4, .1, .2, 1); }
+  .card { position: relative; width: 100%; min-height: 360px; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3,.7,.2,1); }
   .card.flipped { transform: rotateY(180deg); }
   .face {
-    position: absolute; inset: 0; border-radius: 30px; overflow: hidden;
+    position: absolute; inset: 0; border-radius: 22px; overflow: hidden;
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 26px 22px; box-shadow: 0 24px 60px var(--shadow);
+    padding: 28px 24px; border: 1px solid var(--line);
   }
-  .front {
-    background: linear-gradient(160deg, var(--surface2), #2a1656);
-    border: 1px solid var(--line); text-align: center;
-  }
-  :root[data-theme="light"] .front { background: linear-gradient(160deg, #ffffff, #eee6ff); }
-  .front::after {
-    content: ""; position: absolute; width: 70%; height: 70%; top: -20%; left: -10%;
-    background: radial-gradient(circle, rgba(244, 63, 142, .35), transparent 60%);
-    animation: sheen 5s ease-in-out infinite; pointer-events: none;
-  }
-  @keyframes sheen { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(40px, 50px); } }
-  .front .big { font-size: 4.2rem; position: relative; z-index: 1; animation: bob 3s ease-in-out infinite; }
-  .front h3 { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.7rem; margin: 12px 0 4px; position: relative; z-index: 1; }
-  .front p { color: var(--muted); position: relative; z-index: 1; }
-  .front .tap { margin-top: 18px; font-size: .9rem; color: var(--gold); position: relative; z-index: 1; animation: pulse 2s infinite; }
-  @keyframes pulse { 50% { opacity: .45; } }
+  .front { background: var(--panel); text-align: center; }
+  .front .big-label { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.6rem; }
+  .front p { color: var(--muted); margin-top: 8px; font-size: .95rem; }
+  .front .hint { margin-top: 26px; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; width: 60%; }
 
   .back {
-    transform: rotateY(180deg); justify-content: flex-start; padding-top: 62px; color: #fff;
-    background: linear-gradient(150deg, var(--g1), var(--g2));
+    transform: rotateY(180deg); background: var(--c); color: #fff; border-color: transparent;
+    justify-content: flex-start; padding-top: 56px;
   }
-  .back::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(circle at 20% 0%, rgba(255, 255, 255, .28), transparent 50%);
-  }
-  .tagtop { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; gap: 8px; font-size: .8rem; font-weight: 700; z-index: 1; }
-  .pill { background: rgba(255, 255, 255, .22); padding: 4px 12px; border-radius: 999px; }
-  .qtext {
-    font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.45rem; line-height: 1.7;
-    text-align: center; text-shadow: 0 2px 12px rgba(0, 0, 0, .25); position: relative; z-index: 1;
-  }
-  .extra { margin-top: 18px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; z-index: 1; }
+  .back .cat-name { position: absolute; top: 20px; right: 24px; left: 24px; font-size: .82rem; font-weight: 700; opacity: .9; text-align: center; }
+  .qtext { font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 1.4rem; line-height: 1.75; text-align: center; }
+  .extra { margin-top: 20px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+
   .opt {
-    width: 100%; border: 2px solid rgba(255, 255, 255, .35); background: rgba(0, 0, 0, .14); color: #fff;
-    font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 1.05rem; padding: 13px 14px;
-    border-radius: 18px; cursor: pointer; transition: transform .2s, background .2s, border-color .2s;
+    width: 100%; border: 1.5px solid rgba(255,255,255,.4); background: transparent; color: #fff;
+    font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 1rem; padding: 12px 14px;
+    border-radius: 12px; cursor: pointer; transition: background .2s, color .2s;
   }
-  .opt:hover { transform: scale(1.02); }
-  .opt.on { background: #fff; color: #1a0b2e; border-color: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
-  .vrow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .opt.on { background: #fff; color: var(--c); border-color: #fff; }
+  .vrow { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
   .vchip {
-    border: 2px solid rgba(255, 255, 255, .35); background: rgba(0, 0, 0, .14); color: #fff;
-    font-family: 'Cairo', sans-serif; font-weight: 800; padding: 8px 14px; border-radius: 999px;
-    cursor: pointer; transition: transform .2s, background .2s;
+    border: 1.5px solid rgba(255,255,255,.4); background: transparent; color: #fff;
+    font-family: 'Cairo', sans-serif; font-weight: 700; padding: 7px 13px; border-radius: 999px; cursor: pointer;
   }
-  .vchip:hover { transform: scale(1.06); }
-  .vchip.on { background: #fff; color: #1a0b2e; border-color: #fff; }
-  .vchip i { font-style: normal; font-size: .8rem; opacity: .85; margin-right: 4px; }
-  .hintb { font-size: .9rem; opacity: .92; text-align: center; }
-  .btnrow { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .vchip.on { background: #fff; color: var(--c); border-color: #fff; }
+  .vchip i { font-style: normal; font-size: .8rem; opacity: .85; margin-inline-start: 4px; }
+  .hint-small { font-size: .88rem; opacity: .9; text-align: center; }
   .mini {
-    border: 0; background: rgba(255, 255, 255, .2); color: #fff; font-family: 'Cairo', sans-serif;
-    font-weight: 800; padding: 10px 16px; border-radius: 999px; cursor: pointer; transition: transform .2s, background .2s;
+    border: 1.5px solid rgba(255,255,255,.5); background: transparent; color: #fff;
+    font-family: 'Cairo', sans-serif; font-weight: 700; padding: 9px 16px; border-radius: 999px; cursor: pointer;
   }
-  .mini:hover { transform: scale(1.05); background: rgba(255, 255, 255, .3); }
+  .mini:hover { background: rgba(255,255,255,.12); }
 
-  .controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
-  .hudhint { font-size: .8rem; color: var(--muted); margin-top: 12px; text-align: center; }
+  .controls { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; margin-top: 18px; }
+  .ctrl {
+    background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 6px; font-weight: 700; cursor: pointer; font-size: .98rem;
+  }
+  .ctrl:hover { border-color: var(--muted); }
+  .ctrl.main { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  .sub-controls { display: flex; justify-content: space-between; margin-top: 12px; }
+  .sub-controls button { background: none; border: 0; color: var(--muted); cursor: pointer; font-weight: 700; padding: 6px; }
+  .sub-controls button:hover { color: var(--text); }
 
-  /* BROWSE */
-  .page-title { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.6rem; margin-bottom: 12px; }
-  .tabs { display: flex; gap: 8px; overflow-x: auto; width: 100%; padding: 4px 2px 10px; scrollbar-width: none; }
+  /* ── BROWSE ── */
+  .page-title { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.5rem; margin-bottom: 14px; }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
-    flex-shrink: 0; background: var(--surface2); border: 1px solid var(--line); color: var(--muted);
-    border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer;
+    flex-shrink: 0; background: var(--panel); border: 1px solid var(--line); color: var(--muted);
+    border-radius: 999px; padding: 7px 13px; font-weight: 700; cursor: pointer; font-size: .9rem;
   }
-  .tab.on { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-color: transparent; }
-  .qlist { width: 100%; display: flex; flex-direction: column; gap: 10px; max-height: 62vh; overflow-y: auto; padding: 2px 4px 8px 2px; }
+  .tab.on { color: var(--text); border-color: var(--muted); }
+  .qlist { display: flex; flex-direction: column; gap: 8px; max-height: 66vh; overflow-y: auto; padding: 2px 2px 8px; }
   .qi {
-    background: var(--surface2); border: 1px solid var(--line); border-radius: 16px; padding: 13px 16px;
-    cursor: pointer; display: flex; gap: 12px; align-items: flex-start; font-family: 'Cairo', sans-serif;
-    font-weight: 700; font-size: .98rem; line-height: 1.6; transition: transform .2s, border-color .2s;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    cursor: pointer; display: flex; gap: 12px; align-items: flex-start; line-height: 1.6; font-size: .98rem;
   }
-  .qi:hover { transform: translateX(-3px); border-color: var(--accent); }
-  .qi .n {
-    flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--surface); color: var(--accent); font-size: .8rem;
-  }
+  .qi:hover { border-color: var(--muted); }
+  .qi .n { flex-shrink: 0; color: var(--muted); font-weight: 700; font-size: .85rem; min-width: 26px; }
   .qi .t { flex: 1; min-width: 0; }
-  .qi small { display: block; color: var(--muted); font-weight: 500; font-size: .78rem; margin-top: 3px; }
+  .qi small { display: block; color: var(--muted); font-size: .8rem; margin-top: 2px; }
 
-  /* END */
-  .end { align-items: center; text-align: center; }
-  .trophy { font-size: 4.5rem; animation: spinIn 1s cubic-bezier(.2, 1.4, .4, 1); }
-  @keyframes spinIn { from { transform: rotate(-40deg) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
-  .end h2 {
-    font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 2.1rem; margin: 14px 0 6px;
-    background: linear-gradient(90deg, var(--gold), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .end p { color: var(--muted); max-width: 340px; line-height: 1.7; }
-  .board { width: 100%; margin: 16px 0; }
+  /* ── END ── */
+  .end { text-align: center; align-items: center; justify-content: center; }
+  .end h2 { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.8rem; margin-bottom: 8px; }
+  .end p { color: var(--muted); line-height: 1.7; max-width: 320px; }
+  .board { width: 100%; margin: 22px 0 0; text-align: start; }
   .brow {
-    display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;
-    background: var(--surface2); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 8px;
-    font-weight: 700; animation: slideUp .5s both;
+    display: flex; justify-content: space-between; align-items: center; padding: 11px 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; font-weight: 700;
   }
-  .brow b { color: var(--gold); }
-  @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-
-  .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
-  .confetti i { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 3px; animation: fall linear forwards; }
-  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  .brow b { color: var(--muted); font-weight: 700; font-size: .9rem; }
 
   .toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 30px);
-    background: var(--surface2); border: 1px solid var(--accent); color: var(--text);
-    padding: 12px 20px; border-radius: 999px; box-shadow: 0 12px 30px var(--shadow);
-    opacity: 0; transition: all .35s cubic-bezier(.2, .8, .2, 1); z-index: 60;
-    pointer-events: none; font-weight: 700; white-space: nowrap;
+    position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px);
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity .25s, transform .25s; z-index: 60; font-weight: 700; white-space: nowrap; font-size: .95rem;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  .foot { margin-top: 26px; color: var(--muted); font-size: .85rem; text-align: center; line-height: 1.8; }
-  .foot a { color: var(--accent3); text-decoration: none; }
-
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   }
 </style>
 </head>
 <body>
 
-<div class="deco" id="deco" aria-hidden="true"></div>
-
-<div class="topbar">
-  <button class="iconbtn" id="soundBtn" onclick="toggleSound()" aria-label="تشغيل أو إيقاف الصوت">🔊</button>
-  <button class="iconbtn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع الفاتح والغامق">☀️</button>
-</div>
-
 <!-- HOME -->
 <section class="screen active" id="home">
-  <div class="hero">
-    <div class="mark">🗳️</div>
-    <h1 class="title">اللمة</h1>
-    <p class="tagline">لعبة الصراحة والأسئلة للصحاب والقعدة</p>
-  </div>
+  <header class="header">
+    <div>
+      <div class="brand">اللمة</div>
+      <div class="brand-sub">لعبة الصراحة والأسئلة للصحاب</div>
+    </div>
+    <div class="icons">
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" aria-label="الصوت">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="الوضع">☀️</button>
+    </div>
+  </header>
 
-  <div class="panel">
-    <div class="panel-title">الأصحاب في القعدة <small id="pcount">0 / 12</small></div>
+  <div class="label">الأصحاب (اختياري)</div>
+  <div class="box">
     <div class="row">
       <input class="input" id="pname" maxlength="14" placeholder="اكتب اسم صاحبك" autocomplete="off">
-      <button class="ctrl main" onclick="addPlayer()">+ إضافة</button>
+      <button class="add-btn" onclick="addPlayer()">إضافة</button>
     </div>
     <div class="chips" id="chips"></div>
     <div class="seg" id="seg">
-      <button data-m="names" onclick="setPlayMode('names')">👥 بالأسماء</button>
-      <button data-m="quick" onclick="setPlayMode('quick')">⚡ قعدة سريعة</button>
+      <button data-m="names" onclick="setPlayMode('names')">بالأسماء</button>
+      <button data-m="quick" onclick="setPlayMode('quick')">قعدة سريعة</button>
     </div>
-    <div class="hint" id="modeHint"></div>
+    <div class="empty" id="modeHint"></div>
   </div>
 
-  <div class="section-title">اختار المرحلة</div>
-  <div class="cats" id="cats"></div>
+  <div class="label">اختار المرحلة</div>
+  <div class="stages" id="stages"></div>
 
   <div class="actions">
-    <button class="btn" onclick="startGame()">ابدأ القعدة ✨</button>
-    <button class="btn ghost" onclick="showBrowse()">📚 تصفح الأسئلة</button>
-    <a class="btn dl" id="dlBtn" href="https://github.com/MRxAlc0h0lic/Al-Lamma-Game/raw/main/releases/Al-Lamma.apk" rel="noopener">📱 تحميل تطبيق الأندرويد (APK)</a>
-  </div>
-
-  <div class="foot">
-    <span id="total">200</span> كرت للصحاب والقعدة · صنع بـ 💜 <a href="https://github.com/MRxAlc0h0lic" target="_blank" rel="noopener">MRxAlc0h0lic</a>
+    <button class="btn" onclick="startGame()">ابدأ</button>
+    <button class="btn ghost" onclick="showBrowse()">تصفح الأسئلة</button>
+    <a class="link" id="dlBtn" href="https://github.com/MRxAlc0h0lic/Al-Lamma-Game/raw/main/releases/Al-Lamma.apk" rel="noopener">تحميل تطبيق الأندرويد (APK)</a>
   </div>
 </section>
 
 <!-- GAME -->
 <section class="screen" id="game">
-  <div class="gbar"><div class="gfill" id="gfill"></div></div>
-  <div class="gtext"><span id="gLevel"></span><span id="gText"></span></div>
-
-  <div class="stats">
-    <div class="stat"><b id="sDone">0</b><span>تم</span></div>
-    <div class="stat"><b id="sLeft">0</b><span>متبقي</span></div>
+  <div class="game-top">
+    <button class="back-btn" onclick="goHome()">→ الرئيسية</button>
+    <span class="counter" id="gText" dir="ltr"></span>
   </div>
+  <div class="progress"><div class="progress-fill" id="gfill"></div></div>
 
-  <div class="turn" id="turn"></div>
+  <div class="meta">
+    <span class="stage-chip" id="gLevel"></span>
+    <span class="turn" id="turn"></span>
+  </div>
 
   <div class="stage" id="stage">
     <div class="card" id="card">
       <div class="face front">
-        <div class="big" id="fIcon">🗳️</div>
-        <h3>اضغط عشان تكشف</h3>
-        <p>أو اسحب يمين وشمال</p>
-        <div class="tap">👆 الكرت مستني</div>
+        <div class="big-label" id="fLabel">اضغط لكشف الكرت</div>
+        <p>اسحب يمين أو شمال للتنقل</p>
+        <div class="hint">كرت رقم <span id="fNum">1</span></div>
       </div>
-      <div class="face back" id="back">
-        <div class="tagtop"><span class="pill" id="bCat"></span><span class="pill" id="bNum"></span></div>
+      <div class="face back">
+        <div class="cat-name" id="bCat"></div>
         <p class="qtext" id="qText"></p>
         <div class="extra" id="extra"></div>
       </div>
@@ -431,277 +338,52 @@
   </div>
 
   <div class="controls">
-    <button class="ctrl" onclick="prevCard()">▶ السابق</button>
-    <button class="ctrl main" onclick="flipCard()">🔄 اكشف</button>
-    <button class="ctrl" onclick="nextCard()">التالي ◀</button>
+    <button class="ctrl" onclick="prevCard()">السابق</button>
+    <button class="ctrl main" onclick="flipCard()">اكشف</button>
+    <button class="ctrl" onclick="nextCard()">التالي</button>
   </div>
-  <div class="controls">
-    <button class="ctrl" onclick="shuffleCards()">🔀 خلط</button>
-    <button class="ctrl" onclick="goHome()">🏠 الرئيسية</button>
+  <div class="sub-controls">
+    <button onclick="shuffleCards()">خلط الباقي</button>
+    <button onclick="goHome()">إنهاء القعدة</button>
   </div>
-  <div class="hudhint">اسحب الكرت يمين أو شمال · مسافة = اكشف · ← التالي · → السابق</div>
 </section>
 
 <!-- BROWSE -->
 <section class="screen" id="browse">
-  <div class="page-title">📚 تصفح الأسئلة</div>
+  <div class="page-title">تصفح الأسئلة</div>
   <div class="tabs" id="tabs"></div>
   <div class="qlist" id="qlist"></div>
-  <div class="actions"><button class="btn ghost" onclick="goHome()">← رجوع</button></div>
+  <div class="actions"><button class="btn ghost" onclick="goHome()">رجوع</button></div>
 </section>
 
 <!-- END -->
 <section class="screen end" id="end">
-  <div class="trophy">🏆</div>
-  <h2>خلصت القعدة!</h2>
+  <h2>خلصت القعدة</h2>
   <p id="endMsg"></p>
   <div class="board" id="board"></div>
-  <div class="actions">
-    <button class="btn" onclick="replay()">العب تاني 🔄</button>
+  <div class="actions" style="width:100%">
+    <button class="btn" onclick="replay()">العب تاني</button>
     <button class="btn ghost" onclick="goHome()">الرئيسية</button>
   </div>
 </section>
 
 <div class="toast" id="toast"></div>
 
+<script src="questions.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════
 // CONFIG
 // ═══════════════════════════════════════════════════════════
 const CATS = {
-  icebreak: { level: 1, name: 'كسر الجليد',     icon: '🧊', tag: 'خفيف ومضحك',     g1: '#22d3ee', g2: '#3b82f6' },
-  honest:   { level: 2, name: 'صراحة ومواقف',   icon: '🎭', tag: 'جاوب بصراحة',    g1: '#f43f8e', g2: '#8b5cf6' },
-  vote:     { level: 3, name: 'مين فينا؟',      icon: '🗳️', tag: 'تصويت القعدة',   g1: '#facc15', g2: '#ff7a3d' },
-  choice:   { level: 4, name: 'لو خيروك',       icon: '⚖️', tag: 'قرارات صعبة',    g1: '#34d399', g2: '#14b8a6' },
-  dare:     { level: 5, name: 'تحديات وأحكام',  icon: '🔥', tag: 'جرأة وتنفيذ',    g1: '#ef4444', g2: '#f97316' }
+  icebreak: { level: 1, name: 'كسر الجليد',    tag: 'خفيف ومضحك',   c: '#4f7d93' },
+  honest:   { level: 2, name: 'صراحة ومواقف',  tag: 'جاوب بصراحة',  c: '#8c5a6e' },
+  vote:     { level: 3, name: 'مين فينا؟',     tag: 'تصويت القعدة', c: '#a8842f' },
+  choice:   { level: 4, name: 'لو خيروك',      tag: 'قرارات صعبة',  c: '#4f8267' },
+  dare:     { level: 5, name: 'تحديات وأحكام', tag: 'جرأة وتنفيذ',  c: '#a2523b' }
 };
 const ORDER = ['icebreak', 'honest', 'vote', 'choice', 'dare'];
+const JOURNEY = { name: 'رحلة القعدة', tag: 'كل المراحل بالترتيب', c: '#d98a5f' };
 const MAX_PLAYERS = 12;
-
-// ═══════════════════════════════════════════════════════════
-// QUESTION BANK — 200 كرت للصحاب (مفيش أي محتوى رومانسي)
-// ═══════════════════════════════════════════════════════════
-const BANK = {
-  // 1) كسر الجليد — خفيف ومضحك
-  icebreak: [
-    "إيه أغرب اسم كان ممكن تتسمى بيه لو الاختيار كان ليك؟",
-    "لو حياتك مسلسل كرتون، إنت هتبقى شخصية إيه؟",
-    "إيه أغرب أكلة جربتها ولسه بتفتكر طعمها لحد دلوقتي؟",
-    "لو هتتكلم بصوت أي ممثل طول القعدة، هتختار مين؟",
-    "إيه أكتر صوت بتتضايق منه في الدنيا؟",
-    "لو اتعملت أغنية عنك، اسمها هيكون إيه؟",
-    "إيه أغرب هواية ممكن تبدأها بكرة الصبح؟",
-    "لو فتحت مطعم وقدمت أكلة واحدة بس، هتكون إيه؟",
-    "إيه أكتر كلمة بتقولها غلط وإنت فاكر إنها صح؟",
-    "لو معاك جناحات النهارده، هتطير لفين الأول؟",
-    "إيه أسخف حاجة اتعلمتها من يوتيوب واتحسدت عليها؟",
-    "إيه أكتر لبس اشتريته وندمت عليه بعد يومين؟",
-    "لو الموبايل بتاعك اتكلم، هيقول إيه عنك للشلة؟",
-    "إيه أغرب حاجة بتخاف منها وإنت عارف إنها مش منطقية؟",
-    "إيه الإيموجي اللي بتستخدمه أكتر من أي حد وبيتقال عليك بسببه؟",
-    "لو بقيت أمير أو أميرة ليوم واحد، أول حاجة هتعملها إيه؟",
-    "لو عملنا فيلم عننا كلنا، مين هيلعب دورك؟",
-    "إيه أغرب حركة رقص بتعملها وإنت لوحدك في الأوضة؟",
-    "إيه أسوأ عادة بتعملها وإنت سايق العربية؟",
-    "لو كنت لعبة فيديو، هتكون من نوع إيه؟",
-    "إيه أغرب مكان نمت فيه؟",
-    "لو تقدر تشيل حاجة من الدنيا سنة كاملة، هتشيل إيه؟",
-    "إيه أكتر حاجة بتعملها وإنت فاكر إن محدش شايفك؟",
-    "لو هتعمل مهرجان لحاجة إنت شاطرها، هيكون اسمه إيه؟",
-    "إيه أول حاجة بتبصلها في أي حد أول ما تشوفه؟",
-    "إيه أكتر حاجة بتخليك تحس إنك عجوز قبل أوانك؟",
-    "لو تقدر تتكلم لغة أي حيوان، هتكلم مين الأول؟",
-    "إيه أغرب حاجة اتصورت بيها ولسه متخبية؟",
-    "إيه الإفيه اللي لو اتقال في أي قعدة هيعمل ضحك للكل؟",
-    "لو اتعزمت على فطار مع أي شخصية تاريخية، هتختار مين؟",
-    "إيه أكتر حاجة بتتفاخر بيها ومحدش صدقك فيها؟",
-    "لو عندك زرار تطفي بيه أي موقف محرج، هتطفيه كام مرة في اليوم؟",
-    "إيه أول كلمة بتقولها لما تصحى وإنت مش مركز؟",
-    "إيه أغرب هدية استلمتها ومش عارف تستخدمها؟",
-    "لو هتشتغل مذيع طقس، هتقول إيه في أول يوم؟",
-    "إيه أكتر فيلم ممكن تتفرج عليه كل يوم من غير ما تزهق؟",
-    "إيه أكتر حاجة تخليك تضحك لوحدك في الشارع؟",
-    "إيه أغرب قصة شعر عملتها وندمت عليها؟",
-    "لو اتسجنت في أسانسير ساعة مع واحد من القعدة، مين تختار؟",
-    "إيه أغرب اختراع نفسك تشوفه قبل ما تموت؟"
-  ],
-
-  // 2) صراحة ومواقف — جاوب بصراحة
-  honest: [
-    "إيه أكتر حاجة ما قلتهاش لحد من القعدة دي؟",
-    "إيه أكبر كدبة قلتها للشلة ولسه مستخبيها؟",
-    "إيه أكتر موقف محرج حصلك قدام الشلة؟",
-    "إيه أكتر حاجة زعلتك من واحد فينا ومقولتهاش؟",
-    "إيه أسوأ قرار اتخذته في الفلوس؟",
-    "إيه أكتر عادة مزعجة فيك والشلة بتتحملها؟",
-    "لو تقدر تمسح موقف واحد من حياتك مع الصحاب، هتمسح إيه؟",
-    "إيه أكتر كدبة قلتها عشان تطلع من موقف محرج؟",
-    "إيه أكتر حاجة بتغيّرها في نفسك عشان الناس؟",
-    "إيه أكبر غلطة عملتها وخدت منها درس صعب؟",
-    "إيه أكتر حاجة غلطت فيها مع صاحب ولسه بتفتكرها؟",
-    "إيه أكتر حاجة بتحسد الشلة عليها من غير ما تقول؟",
-    "إيه أكتر حاجة ندمت إنك قلتها في الجروب؟",
-    "إيه أكتر حاجة كنت عايزها في الجامعة وما عملتهاش؟",
-    "إيه آخر مرة عيطت فيها وكان السبب غريب؟",
-    "إيه أكتر حاجة بتقولها عن الشلة ومحدش يعرفها؟",
-    "إيه أكتر موقف ضحكت فيه على نفسك وإنت بتتكلم بجد؟",
-    "إيه أغرب حاجة بتعملها لما تكون متضايق؟",
-    "إيه أكتر حاجة متوقعش إنك هتعملها لوحدك؟",
-    "إيه أكتر حاجة بتخاف إن الشلة تعرفها عنك؟",
-    "إيه أكتر حاجة اتعلمتها من صاحب خذلك؟",
-    "لو قالولك إن عندك شهرين بس، أول حاجة هتغيرها في نفسك إيه؟",
-    "إيه الشيء اللي لو اتعمل فيك هتزعل منه لحد آخر عمرك؟",
-    "إيه أكتر شيء بيعجبك في شكلك ومقولتهوش لحد؟",
-    "إيه أكتر مرة اتكسفت فيها من كلام أمك قدام الناس؟",
-    "إيه أغرب ذكرى من أيام المدرسة لسه بتفتكرها بضحكة؟",
-    "إيه أول انطباع اتكون عنك لما قابلت الشلة؟",
-    "إيه أكتر سؤال بتسأله لنفسك ومش بتلاقي له إجابة؟",
-    "إيه أكتر موقف ساعدت فيه حد وكان ليك تمن غالي؟",
-    "إيه أكتر موقف الشلة وقفت فيه جنبك ومقولتش شكرًا؟",
-    "إيه أكتر حاجة بتفكر فيها وإنت بتنام؟",
-    "إيه أكتر حاجة عملتها عشان تكسب ود الشلة؟",
-    "لو الشلة قرت كل رسايلك، إيه اللي هيتكشف؟",
-    "إيه أكتر حاجة نفسك تعرفها عن واحد فينا؟",
-    "إيه أكبر نقطة ضعف عندك بتخاف الشلة تستغلها؟",
-    "إيه أكتر خوف بتخبيه وإنت بتضحك؟",
-    "إيه أحسن هدية قدمتها لحد من الشلة وفرحته؟",
-    "إيه أكتر حاجة بتفتخر بيها في نفسك مع إنها بسيطة؟",
-    "إيه أكتر لحظة حسيت فيها إن الشلة عيلتك الحقيقية؟",
-    "إيه أكبر حلم كنت بتحلم بيه وقررت تتخلى عنه؟"
-  ],
-
-  // 3) مين فينا؟ — تصويت القعدة
-  vote: [
-    "مين فينا أكتر واحد بيتأخر على المواعيد؟",
-    "مين فينا أكتر واحد هيضيع في أي بلد لوحده؟",
-    "مين فينا أكتر واحد بيكذب في الخناقات ويفضل يكابر؟",
-    "مين فينا أكتر واحد هيطلع رئيس لو فيه انتخابات للشلة؟",
-    "مين فينا أكتر واحد هيعمل مقلب في الشلة ويضحك الأول؟",
-    "مين فينا أكتر واحد ممكن ينسى يجيب الفلوس بتاعته؟",
-    "مين فينا أكتر واحد بيرد على الرسايل بعد أسبوع؟",
-    "مين فينا أكتر واحد هيتلخبط في الزحمة ويفتكر إنه ضاع؟",
-    "مين فينا أكتر واحد هيعيط في فيلم كرتون؟",
-    "مين فينا أكتر واحد هيبقى يوتيوبر مشهور؟",
-    "مين فينا أكتر واحد يفتكر إنه بيعرف يطبخ وهو مش بيعرف؟",
-    "مين فينا أكتر واحد هيطلع أول واحد ينام في القعدة؟",
-    "مين فينا أكتر واحد بيحفظ كلمات كل الأغاني؟",
-    "مين فينا أكتر واحد هيفاصل في سعر أي حاجة؟",
-    "مين فينا أكتر واحد هيتكلم في الموبايل ساعة من غير ما يحس؟",
-    "مين فينا أكتر واحد هيعمل مفاجأة عيد ميلاد ومحدش يعرف عنها؟",
-    "مين فينا أكتر واحد هيتجنن على القطط والكلاب؟",
-    "مين فينا أكتر واحد هيتفلسف في أي موقف بسيط؟",
-    "مين فينا أكتر واحد بيلحق ياكل الحلويات قبل الكل؟",
-    "مين فينا أكتر واحد هيتعرف على أي حد في دقيقة؟",
-    "مين فينا أكتر واحد هيكون المدرس اللي الكل بيحترمه؟",
-    "مين فينا أكتر واحد هيزعل لو خسر أي مسابقة؟",
-    "مين فينا أكتر واحد عنده أغرب هواية؟",
-    "مين فينا أكتر واحد يقدر يعمل فطار للشلة في 10 دقايق؟",
-    "مين فينا أكتر واحد بيخاف من الصراصير؟",
-    "مين فينا أكتر واحد هيحل أي مشكلة في الجروب بسرعة؟",
-    "مين فينا أكتر واحد هيكون آخر واحد يخرج من الحفلة؟",
-    "مين فينا أكتر واحد هيفتكر مواقف الشلة بعد 20 سنة بالتفصيل؟",
-    "مين فينا أكتر واحد هيغلط في اسم حد قدامه؟",
-    "مين فينا أكتر واحد هيطلع أغنية نفسه لو اتاح له الفرصة؟",
-    "مين فينا أكتر واحد يقدر يبيع أي حاجة لأي حد؟",
-    "مين فينا أكتر واحد هيبقى أب حنين لو اتولد عنده عيال؟",
-    "مين فينا أكتر واحد يعرف يتكلم مع أي حد بسهولة؟",
-    "مين فينا أكتر واحد هيتأخر في النوم ويفضل صاحي؟",
-    "مين فينا أكتر واحد هيقول \"أنا عارف\" وهو مش عارف؟",
-    "مين فينا أكتر واحد هيغيّر رأيه كل يوم؟",
-    "مين فينا أكتر واحد هيكون أول واحد يسافر في أي رحلة مفاجئة؟",
-    "مين فينا أكتر واحد هيكون أكتر واحد بيصور كل حاجة؟",
-    "مين فينا أكتر واحد هيكون المحامي اللي بيدافع عن الشلة؟",
-    "مين فينا أكتر واحد هيفضل يتكلم عن نفسه ساعة كاملة؟"
-  ],
-
-  // 4) لو خيروك — قرارات صعبة (أ / ب)
-  choice: [
-    ["تعيش شهر من غير موبايل", "تعيش سنة من غير أكل حلو"],
-    ["تقدر تطير ساعة في اليوم", "تقدر تبقى غير مرئي ساعة في اليوم"],
-    ["تكون أغنى واحد في الشلة", "تكون أذكى واحد في الشلة"],
-    ["تسافر في الزمن للماضي", "تشوف مستقبلك بعد 20 سنة"],
-    ["تعيش في الصحرا لوحدك", "تعيش وسط الزحمة في شقة صغيرة"],
-    ["تفهم كل كلام بيتقال عنك وراك", "تنسى كل كلام اتقال عنك"],
-    ["تشتغل 4 أيام بمرتب كبير", "تشتغل 6 أيام في شغل بتحبه"],
-    ["تكون مشهور في مجال واحد", "تكون مشهور بس في الحي بتاعك"],
-    ["تاكل برجر كل يوم لمدة شهر", "تاكل سلطة بس لمدة شهر"],
-    ["تعرف إمتى هتكسب اللوتري", "تعرف مين اللي بيتكلم عليك من ورا ضهرك"],
-    ["تعمل فيلم بطولتك", "تعمل بودكاست عن حياتك"],
-    ["تمسح الذكريات الوحشة", "تفتكر كل الذكريات الحلوة بالتفصيل"],
-    ["تعيش 150 سنة لوحدك", "تعيش 60 سنة وسط الشلة"],
-    ["تتعلم أي مهارة في ثانية", "تنام أي وقت وتصحى منتعش"],
-    ["تكون كاتب مشهور", "تكون مغني مشهور وصوتك وحش"],
-    ["تسكن فوق السحاب", "تسكن تحت البحر"],
-    ["تخسر فلوسك كلها يوم واحد", "تكسب مليون جنيه وتخسر ريحة القعدة"],
-    ["تكون المدرب في الجيم", "تكون الكاشير في الكافيه"],
-    ["تدخل أي حفلة من غير دعوة", "تعرف كل الناس في أي حفلة"],
-    ["تاكل من ستاربكس كل يوم", "تاكل كشري من أول محل في الشارع كل يوم"],
-    ["تعيش في مصر طول عمرك", "تعيش في أي بلد تانية بس مش هترجع"],
-    ["تكون مبرمج عبقري", "تكون رسام بيرسم أحلام الناس"],
-    ["تعمل كل حاجة بإيدك الشمال", "تتكلم بلغة مش مفهومة بس الكل بيفهمك"],
-    ["تتفرج على فيلم واحد 100 مرة", "تتفرج على 100 فيلم مرة واحدة"],
-    ["تعيش من غير موسيقى", "تعيش من غير شاشات"],
-    ["ميزانية سفر مفتوحة", "إجازة مفتوحة من الشغل"],
-    ["تغني قدام 10 آلاف شخص", "تحكي نكتة قدام 10 آلاف شخص"],
-    ["تغيّر لون عينك كل يوم", "تغيّر طول شعرك كل ساعة"],
-    ["تكون اللي بيسمع الكل", "تكون اللي الكل بيسمعه"],
-    ["تعمل فطار للشلة كل جمعة", "تعمل قهوة للشلة كل صبح"],
-    ["تكسب كل خناقة بالكلمة", "تكسب كل خناقة بالضحك"],
-    ["تعيش في فيلا وسط الصحرا", "تعيش في شقة صغيرة قدام البحر"],
-    ["تعرف كل الإجابات", "تعرف تسأل السؤال الصح"],
-    ["تقدر تبقى صاحب كل الشلات", "تبقى صاحب شلة واحدة بس طول عمرك"],
-    ["تاكل نفس الأكلة كل يوم لمدة سنة", "تاكل أكلات جديدة كل يوم بس مش هتعجبك"],
-    ["تقعد في الكافيه بتاعك كل يوم", "تسافر كل شهر لبلد جديدة"],
-    ["تبقى أول واحد يعرف أخبار الشلة", "تبقى آخر واحد يعرف بس بيفهم كل حاجة"],
-    ["تكون محامي شاطر", "تكون دكتور بيضحك المرضى"],
-    ["تطلع الأغنية الأشهر في السنة", "تكتب فيلم كوميدي يكسر السينما"],
-    ["تقدر تكون عبقري في حاجة واحدة", "تكون كويس في كل حاجة بس مش عبقري"]
-  ],
-
-  // 5) تحديات وأحكام — جرأة، تتنفذ في القعدة
-  dare: [
-    "قلّد صوت أي ممثل تختاره الشلة لحد ما يخمنوه.",
-    "اتصل بأقدم صاحب في تليفونك وقوله \"أنا فاكر اللي حصل\" وقفل.",
-    "قول أغرب كدبة قلتها بصوت عالي قدام الشلة.",
-    "صوّر سيلفي غريبة مع أي حد في الأوضة وابعتها في الجروب.",
-    "قلّد صوت مذيع نشرة الأخبار وإنت بتقول \"الأحوال الجوية في القعدة\".",
-    "اتكلم إنجليزي دقيقة كاملة عن الكنبة اللي قدامك.",
-    "ابعت أول رسالة في الجروب بالإيموجي بس.",
-    "اتقمص دور مذيع وقدّم \"أخبار القعدة\" لمدة دقيقة.",
-    "اتصل بوالدتك وقولها إنها وحشتك من غير أي سبب.",
-    "اقعد على رجل واحدة لحد ما الشلة تعد لـ 15 بصوت واحد.",
-    "اعمل مشهد تمثيلي من دقيقة لأغرب كرت دلوقتي.",
-    "ارقص 15 ثانية من غير موسيقى، والشلة تدّيك تقييم من 10.",
-    "ابعت رسالة صوتية لأقرب صاحب ليك بتقول فيها \"أنا كنت بخاف منك\".",
-    "قول مدح غريب لكل واحد في الشلة في جملة واحدة.",
-    "اعمل مشهد تسليم جايزة الأوسكار لأي حد من الشلة.",
-    "اتكلم بلهجة صعيدي دقيقة كاملة.",
-    "خلي الشلة تختار كلمة، وانت تقولها بصوت عالي كأنك في إعلان.",
-    "سيب موبايلك على الترابيزة 15 دقيقة، ولو اتلمس تجيب تحدي جديد.",
-    "صوّر فيديو قصير وانت بتشرح طريقة عمل الشاي لحد مش عارف يعمله.",
-    "ابعت صورة من مكانك دلوقتي للشلة بوضعية غريبة.",
-    "قول اسم أغرب صاحب ليك في حياتك وليه، في جملة واحدة.",
-    "اتكلم قدام المراية دقيقة وقول لنفسك حاجات حلوة.",
-    "اعمل بروفة لخطاب استقالة درامي من شغلك.",
-    "سيب الشلة تختار نغمة الموبايل بتاعك ليوم كامل.",
-    "غني أول سطر من أي أغنية، والشلة تخمن اسمها.",
-    "قلّد حيوان تختاره الشلة لحد ما يخمنوه.",
-    "اتعامل مع الشلة كأنهم عملاء، وبيع لهم حاجة وهمية لمدة دقيقة.",
-    "قول بيت شعر أو مثل شعبي، والشلة تكمله.",
-    "اشرب ميه بالترتيب من غير ما تضحك لمدة دقيقة.",
-    "ابعت رسالة في الجروب بتقول فيها \"مش هاجي المرة الجاية\"، وبعدين قول إنها هزار.",
-    "قلّد كل حركة يعملها اللي على شمالك لمدة 30 ثانية.",
-    "قول حكاية مش حقيقية من 4 جمل، والشلة تكشف الكدبة.",
-    "اعمل حركة المصارعين وإنت بتدخل الحلبة من الكنبة.",
-    "اتكلم بصوت ضعيف كأنك الشيخ الكبير في المسلسل لمدة دقيقة.",
-    "ابعت لصاحبك صورة لأي حاجة في البيت وقوله \"شوف دي بقى\".",
-    "قول لكل واحد في الشلة لقب مضحك، والكل يتفق عليه.",
-    "اعمل 10 ضغطات وإنت بتعد بصوت مضحك.",
-    "اختار حد يعمل لك تسريحة غريبة بالخيال، وعيش فيها دقيقة.",
-    "اعمل فاشن شو لمدة دقيقة، وإنت لابس اللي الشلة تختاره.",
-    "اعترف بأغرب حاجة بتعملها لما تكون لوحدك، وخلي الشلة تضحك."
-  ]
-};
 
 // ═══════════════════════════════════════════════════════════
 // STORAGE & STATE
@@ -717,14 +399,8 @@ let playMode = store.get('allamma-mode', 'names');
 let selected = 'journey';
 let browseTab = 'all';
 
-const S = {
-  mode: 'journey',
-  deck: [],
-  idx: 0,
-  turns: false,
-  players: [],
-  votes: {}
-};
+const S = { mode: 'journey', deck: [], idx: 0, turns: false, players: [], votes: {} };
+let flipped = false;
 
 function mk(tag, cls, txt) {
   const e = document.createElement(tag);
@@ -755,9 +431,7 @@ function toggleTheme() {
 }
 applyTheme(store.get('allamma-theme', 'dark'));
 
-function updateSoundBtn() {
-  document.getElementById('soundBtn').textContent = sound ? '🔊' : '🔇';
-}
+function updateSoundBtn() { document.getElementById('soundBtn').textContent = sound ? '🔊' : '🔇'; }
 function toggleSound() {
   sound = !sound;
   store.set('allamma-sound', sound);
@@ -777,40 +451,23 @@ function tone(f1, f2, dur, type, vol) {
     o.type = type || 'sine';
     o.frequency.setValueAtTime(f1, t);
     if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
-    g.gain.setValueAtTime(vol || 0.05, t);
+    g.gain.setValueAtTime(vol || 0.04, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(actx.destination);
     o.start(t); o.stop(t + dur + 0.02);
   } catch (e) {}
 }
 const sfx = {
-  flip:   () => tone(320, 720, 0.22, 'triangle', 0.05),
-  swipe:  () => tone(640, 240, 0.18, 'sine', 0.05),
-  tick:   () => tone(880, null, 0.07, 'square', 0.02),
-  reveal: () => tone(520, 780, 0.12, 'sine', 0.05),
-  win:    () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, null, 0.32, 'triangle', 0.05), i * 120))
+  flip:   () => tone(320, 620, 0.18, 'triangle', 0.035),
+  swipe:  () => tone(520, 260, 0.14, 'sine', 0.035),
+  tick:   () => tone(760, null, 0.06, 'square', 0.015),
+  reveal: () => tone(460, 620, 0.12, 'sine', 0.035),
+  win:    () => [392, 523, 659].forEach((f, i) => setTimeout(() => tone(f, null, 0.3, 'triangle', 0.04), i * 140))
 };
 updateSoundBtn();
 
 // ═══════════════════════════════════════════════════════════
-// DECOR
-// ═══════════════════════════════════════════════════════════
-(function buildDeco() {
-  const d = document.getElementById('deco');
-  const items = ['🗳️', '🃏', '🔥', '🎭', '⚖️', '🧊', '🎉', '💬'];
-  for (let i = 0; i < 14; i++) {
-    const s = mk('span', '', items[i % items.length]);
-    s.style.left = (Math.random() * 100) + '%';
-    s.style.bottom = '-60px';
-    s.style.fontSize = (1 + Math.random() * 1.4) + 'rem';
-    s.style.animationDuration = (14 + Math.random() * 14) + 's';
-    s.style.animationDelay = (Math.random() * 12) + 's';
-    d.appendChild(s);
-  }
-})();
-
-// ═══════════════════════════════════════════════════════════
-// HOME: PLAYERS, MODE, CATEGORIES
+// HOME: PLAYERS, MODE, STAGES
 // ═══════════════════════════════════════════════════════════
 function renderPlayers() {
   const c = document.getElementById('chips');
@@ -823,8 +480,7 @@ function renderPlayers() {
     el.appendChild(b);
     c.appendChild(el);
   });
-  if (!players.length) c.appendChild(mk('span', 'hint', 'لسه مفيش أسماء — الدور هيتنقل بين الكل تلقائيًا'));
-  document.getElementById('pcount').textContent = players.length + ' / ' + MAX_PLAYERS;
+  if (!players.length) c.appendChild(mk('div', 'empty', 'ضيف أسماء الشلة عشان الدور يتنقل بينكم.'));
   renderModeHint();
 }
 
@@ -838,7 +494,6 @@ function addPlayer() {
   store.set('allamma-players', players);
   inp.value = '';
   renderPlayers();
-  sfx.tick();
   inp.focus();
 }
 
@@ -861,49 +516,38 @@ function renderMode() {
 
 function renderModeHint() {
   const h = document.getElementById('modeHint');
-  if (playMode === 'quick') h.textContent = 'قعدة سريعة: كل الكروت للكل من غير أسماء ولا أدوار.';
-  else if (players.length >= 2) h.textContent = 'الدور بيتنقل بين ' + players.length + ' أصحاب تلقائيًا.';
-  else h.textContent = 'ضيف صاحبين على الأقل عشان الدور يتنقل بينكم.';
+  if (playMode === 'quick') h.textContent = 'كل الكروت للكل من غير أدوار.';
+  else if (players.length >= 2) h.textContent = 'الدور بيتنقل بين ' + players.length + ' أصحاب.';
+  else h.textContent = 'محتاج صاحبين على الأقل للأدوار، أو اختار قعدة سريعة.';
+  // hint is shown inside the box, so keep the empty-state line consistent
+  const em = document.querySelector('#chips .empty');
+  if (em && players.length) em.remove();
 }
 
-function renderCats() {
-  const wrap = document.getElementById('cats');
+function countOf(k) { return k === 'journey' ? ORDER.reduce((s, c) => s + BANK[c].length, 0) : BANK[k].length; }
+
+function renderStages() {
+  const wrap = document.getElementById('stages');
   wrap.innerHTML = '';
-  const total = ORDER.reduce((s, k) => s + BANK[k].length, 0);
-  document.getElementById('total').textContent = total;
-
-  const j = mk('button', 'cat wide' + (selected === 'journey' ? ' on' : ''));
-  j.style.setProperty('--g1', '#8b5cf6');
-  j.style.setProperty('--g2', '#f43f8e');
-  j.appendChild(mk('span', 'ic', '🚀'));
-  const jt = mk('span');
-  jt.appendChild(mk('span', 'nm', 'رحلة القعدة'));
-  jt.appendChild(mk('span', 'ct', 'كل المراحل بالترتيب · ' + total + ' كرت'));
-  j.appendChild(jt);
-  j.onclick = () => pickCat('journey');
-  wrap.appendChild(j);
-
-  ORDER.forEach(k => {
-    const c = CATS[k];
-    const b = mk('button', 'cat' + (selected === k ? ' on' : ''));
-    b.style.setProperty('--g1', c.g1);
-    b.style.setProperty('--g2', c.g2);
-    b.appendChild(mk('span', 'lv', 'المرحلة ' + c.level));
-    b.appendChild(mk('span', 'ic', c.icon));
-    b.appendChild(mk('span', 'nm', c.name));
-    b.appendChild(mk('span', 'ct', c.tag + ' · ' + BANK[k].length + ' كرت'));
-    b.onclick = () => pickCat(k);
+  const rows = [['journey', JOURNEY.name, JOURNEY.tag, JOURNEY.c, null]]
+    .concat(ORDER.map((k, i) => [k, CATS[k].name, CATS[k].tag, CATS[k].c, i + 1]));
+  rows.forEach(([k, name, tag, c, n]) => {
+    const b = mk('button', 'stage-row' + (selected === k ? ' on' : ''));
+    b.style.setProperty('--c', c);
+    b.appendChild(mk('span', 'num', n === null ? '∞' : String(n)));
+    const info = mk('span', 'stage-info');
+    info.appendChild(mk('div', 'stage-name', name));
+    info.appendChild(mk('div', 'stage-tag', tag));
+    b.appendChild(info);
+    b.appendChild(mk('span', 'count', countOf(k)));
+    b.onclick = () => { selected = k; renderStages(); };
     wrap.appendChild(b);
   });
-}
-
-function pickCat(k) {
-  selected = k;
-  renderCats();
+  document.getElementById('dlBtn').style.display = location.protocol === 'file:' ? 'none' : '';
 }
 
 // ═══════════════════════════════════════════════════════════
-// DECK BUILDING
+// DECK
 // ═══════════════════════════════════════════════════════════
 function makeCards(cat) {
   return BANK[cat].map((x, i) => cat === 'choice'
@@ -924,12 +568,9 @@ function showScreen(id) {
   window.scrollTo(0, 0);
 }
 
-function goHome() {
-  document.querySelectorAll('.confetti').forEach(n => n.remove());
-  showScreen('home');
-}
+function goHome() { renderStages(); showScreen('home'); }
 
-// Used by the Android WebView wrapper to handle the hardware back button.
+// Called by the Android WebView wrapper on the hardware back button.
 window.goBackInApp = function () {
   if (document.querySelector('.screen.active').id === 'home') return false;
   goHome();
@@ -959,16 +600,12 @@ function begin(sel, firstId) {
   renderCard(true);
 }
 
-function replay() {
-  document.querySelectorAll('.confetti').forEach(n => n.remove());
-  begin(S.mode);
-}
+function replay() { begin(S.mode); }
 
 // ═══════════════════════════════════════════════════════════
 // CARD RENDERING
 // ═══════════════════════════════════════════════════════════
 const cur = () => S.deck[S.idx];
-const turnName = () => S.players[S.idx % S.players.length];
 
 function renderCard(enter) {
   const c = cur();
@@ -977,13 +614,13 @@ function renderCard(enter) {
   const card = document.getElementById('card');
   flipped = false;
   card.classList.remove('flipped');
-  card.style.setProperty('--g1', meta.g1);
-  card.style.setProperty('--g2', meta.g2);
+  card.style.setProperty('--c', meta.c);
+  document.getElementById('stage').style.setProperty('--c', meta.c);
 
-  document.getElementById('fIcon').textContent = meta.icon;
-  document.getElementById('bCat').textContent = meta.icon + ' ' + meta.name;
-  document.getElementById('bNum').textContent = '#' + (S.idx + 1);
-  document.getElementById('qText').textContent = c.cat === 'choice' ? 'لو خيروك... تختار إيه؟' : c.text;
+  document.getElementById('fLabel').textContent = meta.name;
+  document.getElementById('fNum').textContent = S.idx + 1;
+  document.getElementById('bCat').textContent = meta.name;
+  document.getElementById('qText').textContent = c.cat === 'choice' ? 'اختار واحد منهم' : c.text;
 
   renderExtra(c);
   renderTurn();
@@ -999,14 +636,10 @@ function renderCard(enter) {
 
 function renderTurn() {
   const el = document.getElementById('turn');
+  el.innerHTML = '';
   if (S.turns) {
-    el.textContent = '🎯 دور: ' + turnName();
-    el.classList.remove('show');
-    void el.offsetWidth;
-    el.classList.add('show');
-  } else {
-    el.classList.remove('show');
-    el.textContent = '';
+    el.appendChild(document.createTextNode('الدور على '));
+    el.appendChild(mk('b', '', S.players[S.idx % S.players.length]));
   }
 }
 
@@ -1015,36 +648,32 @@ function renderExtra(c) {
   ex.innerHTML = '';
 
   if (c.cat === 'choice') {
-    const a = mk('button', 'opt' + (c.pick === 'a' ? ' on' : ''), '🅰️  ' + c.a);
+    const a = mk('button', 'opt' + (c.pick === 'a' ? ' on' : ''), c.a);
     a.dataset.act = 'pick'; a.dataset.side = 'a';
-    const b = mk('button', 'opt' + (c.pick === 'b' ? ' on' : ''), '🅱️  ' + c.b);
+    const b = mk('button', 'opt' + (c.pick === 'b' ? ' on' : ''), c.b);
     b.dataset.act = 'pick'; b.dataset.side = 'b';
-    ex.append(a, b, mk('div', 'hintb', 'اختار واشرح ليه… والشلة تناقش 🔥'));
+    ex.append(a, b, mk('div', 'hint-small', 'اختار واشرح ليه'));
   } else if (c.cat === 'vote') {
-    ex.appendChild(mk('div', 'hintb', S.turns
-      ? 'اتفقوا على اسم واحد واضغط عليه 👇'
-      : 'الكل يشاور على الإجابة بصوت عالي 👀'));
+    ex.appendChild(mk('div', 'hint-small', S.turns ? 'اتفقوا على اسم واحد واضغط عليه' : 'الكل يشاور بصوت عالي'));
     if (S.turns) {
       const row = mk('div', 'vrow');
       S.players.forEach(p => {
         const v = mk('button', 'vchip' + (c.voted === p ? ' on' : ''), p);
         v.dataset.act = 'vote';
         v.dataset.name = p;
-        v.appendChild(mk('i', '', '🗳️ ' + (S.votes[p] || 0)));
+        v.appendChild(mk('i', '', String(S.votes[p] || 0)));
         row.appendChild(v);
       });
       ex.appendChild(row);
     }
   } else if (c.cat === 'dare') {
-    const row = mk('div', 'btnrow');
-    const sw = mk('button', 'mini', '🔁 حكم بديل');
+    const sw = mk('button', 'mini', 'حكم بديل');
     sw.dataset.act = 'swap';
-    row.appendChild(sw);
-    ex.append(row, mk('div', 'hintb', 'الشلة بتحكم… ومحدش يهرب 😈'));
+    ex.append(sw, mk('div', 'hint-small', 'الشلة بتحكم، ومحدش يهرب'));
   } else {
-    ex.appendChild(mk('div', 'hintb', c.cat === 'icebreak'
-      ? 'قول الإجابة بسرعة وخلي الشلة تضحك 😄'
-      : 'جاوب بصراحة… الشلة شايفة 👀'));
+    ex.appendChild(mk('div', 'hint-small', c.cat === 'icebreak'
+      ? 'جاوب بسرعة وخلي الشلة تضحك'
+      : 'جاوب بصراحة، والشلة شايفة'));
   }
 }
 
@@ -1053,14 +682,12 @@ function updateProgress() {
   const done = S.idx;
   const meta = CATS[cur().cat];
   document.getElementById('gfill').style.width = (done / total * 100) + '%';
-  document.getElementById('gText').textContent = done + ' من ' + total;
-  document.getElementById('gLevel').textContent = (S.mode === 'journey' ? 'رحلة القعدة 🚀 · ' : '') + 'المرحلة ' + meta.level + ' · ' + meta.name;
-  document.getElementById('sDone').textContent = done;
-  document.getElementById('sLeft').textContent = total - done;
+  document.getElementById('gText').textContent = (done + 1) + ' / ' + total;
+  document.getElementById('gLevel').textContent = (S.mode === 'journey' ? 'رحلة القعدة · ' : '') + meta.name;
 }
 
 // ═══════════════════════════════════════════════════════════
-// ACTIONS (delegated from the card's answer area)
+// ACTIONS (inside the answer area)
 // ═══════════════════════════════════════════════════════════
 document.getElementById('extra').addEventListener('click', e => {
   const t = e.target.closest('[data-act]');
@@ -1070,7 +697,6 @@ document.getElementById('extra').addEventListener('click', e => {
 
   if (t.dataset.act === 'pick') {
     c.pick = c.pick === t.dataset.side ? null : t.dataset.side;
-    sfx.tick();
     renderExtra(c);
   } else if (t.dataset.act === 'vote') {
     const name = t.dataset.name;
@@ -1082,7 +708,6 @@ document.getElementById('extra').addEventListener('click', e => {
       if (prev) S.votes[prev] = Math.max(0, (S.votes[prev] || 0) - 1);
       S.votes[name] = (S.votes[name] || 0) + 1;
       c.voted = name;
-      toast('🗳️ صوت لـ ' + name);
     }
     sfx.tick();
     renderExtra(c);
@@ -1091,16 +716,14 @@ document.getElementById('extra').addEventListener('click', e => {
     c.text = pool[Math.floor(Math.random() * pool.length)];
     const q = document.getElementById('qText');
     q.textContent = c.text;
-    q.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'ease-out' });
+    q.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
     sfx.reveal();
   }
 });
 
 // ═══════════════════════════════════════════════════════════
-// CARD FLIP, NAVIGATION, SWIPE
+// FLIP, NAVIGATION, SWIPE
 // ═══════════════════════════════════════════════════════════
-let flipped = false;
-
 function flipCard() {
   flipped = !flipped;
   document.getElementById('card').classList.toggle('flipped', flipped);
@@ -1110,7 +733,6 @@ function flipCard() {
 function nextCard(anim = true) {
   if (S.idx < S.deck.length - 1) {
     S.idx++;
-    flipped = false;
     renderCard(anim);
     if (anim) sfx.swipe();
   } else {
@@ -1121,7 +743,6 @@ function nextCard(anim = true) {
 function prevCard(anim = true) {
   if (S.idx > 0) {
     S.idx--;
-    flipped = false;
     renderCard(anim);
   }
 }
@@ -1131,7 +752,7 @@ function shuffleCards() {
   const tail = shuffle(S.deck.slice(S.idx + 1));
   S.deck = [...head, ...tail];
   renderCard(true);
-  toast('🔀 اتخلط الباقي');
+  toast('اتخلط الباقي');
 }
 
 const stage = document.getElementById('stage');
@@ -1147,7 +768,7 @@ stage.addEventListener('pointermove', e => {
   if (!dragging) return;
   const ddx = e.clientX - sx, ddy = e.clientY - sy;
   if (!moved) {
-    if (Math.abs(ddx) > 10 && Math.abs(ddx) > Math.abs(ddy) * 1.2) {
+    if (Math.abs(ddx) > 12 && Math.abs(ddx) > Math.abs(ddy) * 1.3) {
       moved = true;
       stage.setPointerCapture(e.pointerId);
       stage.style.transition = 'none';
@@ -1156,8 +777,8 @@ stage.addEventListener('pointermove', e => {
     }
   }
   dx = ddx;
-  stage.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`;
-  stage.style.opacity = String(Math.max(0.55, 1 - Math.abs(dx) / 500));
+  stage.style.transform = `translateX(${dx * 0.8}px)`;
+  stage.style.opacity = String(Math.max(0.6, 1 - Math.abs(dx) / 600));
 });
 
 function endDrag() {
@@ -1168,21 +789,21 @@ function endDrag() {
 
   if (Math.abs(dx) > 90) {
     const dir = dx < 0 ? 1 : -1; // swipe left = next (RTL reading direction)
-    stage.style.transition = 'transform .28s ease-in, opacity .28s';
-    stage.style.transform = `translateX(${-dir * 520}px) rotate(${-dir * 18}deg)`;
+    stage.style.transition = 'transform .2s ease-in, opacity .2s';
+    stage.style.transform = `translateX(${-dir * 420}px)`;
     stage.style.opacity = '0';
     sfx.swipe();
     setTimeout(() => {
       if (dir > 0) nextCard(false); else prevCard(false);
       stage.style.transition = 'none';
-      stage.style.transform = `translateX(${dir * 420}px) rotate(${dir * 14}deg)`;
+      stage.style.transform = `translateX(${dir * 300}px)`;
       void stage.offsetWidth;
-      stage.style.transition = 'transform .42s cubic-bezier(.2,.9,.25,1), opacity .3s';
+      stage.style.transition = 'transform .3s ease-out, opacity .25s';
       stage.style.transform = '';
       stage.style.opacity = '1';
-    }, 280);
+    }, 200);
   } else {
-    stage.style.transition = 'transform .4s cubic-bezier(.2,.9,.25,1), opacity .3s';
+    stage.style.transition = 'transform .3s ease-out, opacity .25s';
     stage.style.transform = '';
     stage.style.opacity = '1';
   }
@@ -1216,7 +837,7 @@ function showBrowse() {
 function renderTabs() {
   const t = document.getElementById('tabs');
   t.innerHTML = '';
-  const tabs = [['all', 'الكل']].concat(ORDER.map(k => [k, CATS[k].icon + ' ' + CATS[k].name]));
+  const tabs = [['all', 'الكل']].concat(ORDER.map(k => [k, CATS[k].name]));
   tabs.forEach(([k, label]) => {
     const b = mk('button', 'tab' + (browseTab === k ? ' on' : ''), label);
     b.onclick = () => { browseTab = k; renderTabs(); renderList(); };
@@ -1234,7 +855,7 @@ function renderList() {
     row.appendChild(mk('span', 'n', String(i + 1)));
     const t = mk('div', 't');
     t.appendChild(mk('span', '', c.cat === 'choice' ? 'لو خيروك: ' + c.a + ' ولا ' + c.b + '؟' : c.text));
-    t.appendChild(mk('small', '', meta.icon + ' ' + meta.name));
+    t.appendChild(mk('small', '', meta.name));
     row.appendChild(t);
     row.onclick = () => begin(browseTab === 'all' ? 'journey' : browseTab, c.id);
     list.appendChild(row);
@@ -1242,47 +863,26 @@ function renderList() {
 }
 
 // ═══════════════════════════════════════════════════════════
-// END SCREEN
+// END
 // ═══════════════════════════════════════════════════════════
 function showEnd() {
   sfx.win();
-  spawnConfetti();
-  const n = S.deck.length;
-  document.getElementById('endMsg').textContent =
-    n + ' كرت اتقلبوا في القعدة 🎉 — اعملوها تاني وخلوا الكروت تفاجئكم.';
-
+  document.getElementById('endMsg').textContent = S.deck.length + ' كرت اتقلبوا في القعدة.';
   const board = document.getElementById('board');
   board.innerHTML = '';
   if (S.turns) {
     const ranked = Object.entries(S.votes).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
     if (ranked.length) {
-      board.appendChild(mk('div', 'hint', '🏆 الأكتر اتاخد عليهم في تصويتات "مين فينا؟"'));
-      ranked.forEach(([name, v], i) => {
+      board.appendChild(mk('div', 'label', 'الأكتر اتاخد عليهم في "مين فينا؟"'));
+      ranked.forEach(([name, v]) => {
         const r = mk('div', 'brow');
-        r.style.animationDelay = (i * 0.12) + 's';
-        r.appendChild(mk('span', '', (['🥇', '🥈', '🥉'][i] || '🎖️') + ' ' + name));
+        r.appendChild(mk('span', '', name));
         r.appendChild(mk('b', '', v + ' صوت'));
         board.appendChild(r);
       });
     }
   }
   showScreen('end');
-}
-
-function spawnConfetti() {
-  document.querySelectorAll('.confetti').forEach(n => n.remove());
-  const wrap = mk('div', 'confetti');
-  const colors = ['#8b5cf6', '#f43f8e', '#22d3ee', '#facc15', '#34d399', '#ff7a3d'];
-  for (let i = 0; i < 90; i++) {
-    const p = document.createElement('i');
-    p.style.left = (Math.random() * 100) + '%';
-    p.style.background = colors[i % colors.length];
-    p.style.animationDuration = (2.6 + Math.random() * 2.4) + 's';
-    p.style.animationDelay = (Math.random() * 0.8) + 's';
-    wrap.appendChild(p);
-  }
-  document.body.appendChild(wrap);
-  setTimeout(() => wrap.remove(), 6500);
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1293,17 +893,16 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove('show'), 1800);
+  toast._t = setTimeout(() => t.classList.remove('show'), 1700);
 }
 
 // ═══════════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════════
 document.getElementById('pname').addEventListener('keydown', e => { if (e.key === 'Enter') addPlayer(); });
-renderCats();
 renderPlayers();
 renderMode();
-if (location.protocol === 'file:') document.getElementById('dlBtn').style.display = 'none';
+renderStages();
 </script>
 </body>
 </html>
