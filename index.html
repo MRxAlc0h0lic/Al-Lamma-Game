@@ -4,34 +4,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="اللمة — لعبة الصراحة والأسئلة للصحاب والقعدة. 396 كرت في 5 مراحل.">
-<meta name="theme-color" content="#14110e">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23d98a5f'/><text x='50' y='68' font-size='54' text-anchor='middle' font-family='Arial'>؟</text></svg>">
+<meta name="theme-color" content="#070D19">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237DD3FC'/><text x='50' y='68' font-size='54' text-anchor='middle' font-family='Arial'>؟</text></svg>">
 <title>اللمة - لعبة الصراحة والأسئلة للصحاب</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&family=Tajawal:wght@400;500;700&display=swap');
 
+  /* Dark (default): deep navy surfaces, slate-blue lines, sky-blue + gold accents */
   :root {
-    --bg: #14110e;
-    --panel: #1d1915;
-    --panel2: #26211c;
-    --line: #353029;
-    --text: #f1eae0;
-    --muted: #9b9084;
-    --accent: #d98a5f;
-    --accent-ink: #1b120c;
-    --c: #d98a5f;
-    --radius: 18px;
+    --bg: #070D19;
+    --panel: #131E3A;
+    --panel2: #1C2541;
+    --line: #2B3A5C;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --accent: #7DD3FC;
+    --accent-ink: #0B132B;
+    --gold: #E9C46A;
+    --sky: #7DD3FC;
+    --c: #7DD3FC;
+    --radius: 16px;
     color-scheme: dark;
   }
+  /* Light: crisp white, pastel sky-blue tints, warm brown for buttons, headings and borders */
   :root[data-theme="light"] {
-    --bg: #f5f0e8;
-    --panel: #fffdf9;
-    --panel2: #efe8dd;
-    --line: #e2d8c9;
-    --text: #2a221b;
-    --muted: #7d7166;
-    --accent: #b5603a;
-    --accent-ink: #ffffff;
+    --bg: #F8FAFC;
+    --panel: #FFFFFF;
+    --panel2: #E0F2FE;
+    --line: #CDB9A3;
+    --text: #2B1F15;
+    --muted: #7A6556;
+    --accent: #6F4E37;
+    --accent-ink: #FFFFFF;
+    --gold: #8B5E3C;
+    --sky: #BAE6FD;
+    --c: #6F4E37;
     color-scheme: light;
   }
 
@@ -116,25 +123,38 @@
   }
   .seg button.on { background: var(--panel); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
 
-  /* ── STAGE LIST ── */
-  .stages { display: flex; flex-direction: column; gap: 8px; }
-  .stage-row {
-    display: flex; align-items: center; gap: 12px; width: 100%; text-align: start;
-    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 13px 14px; cursor: pointer; color: var(--text); transition: border-color .2s, background .2s;
+  /* ── CATEGORY TILES (2 columns, 3 rows, one screen) ── */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile {
+    position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 10px;
+    text-align: start; min-height: 104px; padding: 12px;
+    background: var(--panel); color: var(--text);
+    border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,.12);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
   }
-  .stage-row:hover { border-color: var(--muted); }
-  .stage-row.on { border-color: var(--c); background: var(--panel2); }
-  .num {
-    width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
-    display: grid; place-items: center; font-weight: 700; font-size: .9rem;
-    background: var(--panel2); color: var(--muted);
+  .tile:active { transform: scale(.97); }
+  @media (hover: hover) {
+    .tile:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,.22); border-color: var(--c); }
   }
-  .stage-row.on .num { background: var(--c); color: #fff; }
-  .stage-info { flex: 1; min-width: 0; }
-  .stage-name { font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 1.02rem; }
-  .stage-tag { color: var(--muted); font-size: .82rem; margin-top: 2px; }
-  .count { color: var(--muted); font-size: .85rem; font-weight: 700; white-space: nowrap; }
+  .tile.on {
+    border-color: var(--c); background: var(--panel2);
+    box-shadow: inset 0 0 0 1.5px var(--c), 0 6px 16px rgba(0,0,0,.18);
+  }
+  .tile-top { display: flex; align-items: center; justify-content: space-between; }
+  .tile-ico {
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    background: var(--c); color: #fff; display: grid; place-items: center;
+  }
+  .tile-ico svg { width: 18px; height: 18px; }
+  .tile-count {
+    font-size: .75rem; font-weight: 700; color: var(--muted);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+  }
+  .tile.on .tile-count { color: var(--text); }
+  .tile-name { font-family: 'Cairo', sans-serif; font-weight: 700; font-size: .98rem; line-height: 1.25; }
+  .tile-tag { color: var(--muted); font-size: .8rem; margin-top: 2px; }
+  .tile-ico, .tile-count { transition: background .18s ease; }
 
   /* ── BUTTONS ── */
   .actions { margin-top: auto; padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
@@ -300,7 +320,7 @@
   </div>
 
   <div class="label">اختار المرحلة</div>
-  <div class="stages" id="stages"></div>
+  <div class="tiles" id="stages" role="radiogroup" aria-label="المراحل"></div>
 
   <div class="actions">
     <button class="btn" onclick="startGame()">ابدأ</button>
@@ -374,15 +394,25 @@
 // ═══════════════════════════════════════════════════════════
 // CONFIG
 // ═══════════════════════════════════════════════════════════
+// Line icons (24px grid, stroke = currentColor)
+const ICON = {
+  icebreak: '<path d="M4 5h16v10H9l-5 4z"/>',
+  honest:   '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/>',
+  vote:     '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.2 0 4 1.3 4 4"/>',
+  choice:   '<path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/>',
+  dare:     '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+  journey:  '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/>'
+};
+
 const CATS = {
-  icebreak: { level: 1, name: 'كسر الجليد',    tag: 'خفيف ومضحك',   c: '#4f7d93' },
-  honest:   { level: 2, name: 'صراحة ومواقف',  tag: 'جاوب بصراحة',  c: '#8c5a6e' },
-  vote:     { level: 3, name: 'مين فينا؟',     tag: 'تصويت القعدة', c: '#a8842f' },
-  choice:   { level: 4, name: 'لو خيروك',      tag: 'قرارات صعبة',  c: '#4f8267' },
-  dare:     { level: 5, name: 'تحديات وأحكام', tag: 'جرأة وتنفيذ',  c: '#a2523b' }
+  icebreak: { level: 1, name: 'كسر الجليد',    tag: 'خفيف ومضحك',   c: '#2E6A8E' },
+  honest:   { level: 2, name: 'صراحة ومواقف',  tag: 'جاوب بصراحة',  c: '#5E5A9A' },
+  vote:     { level: 3, name: 'مين فينا؟',     tag: 'تصويت القعدة', c: '#8A6A22' },
+  choice:   { level: 4, name: 'لو خيروك',      tag: 'قرارات صعبة',  c: '#2F7A68' },
+  dare:     { level: 5, name: 'تحديات وأحكام', tag: 'جرأة وتنفيذ',  c: '#9A4B3D' }
 };
 const ORDER = ['icebreak', 'honest', 'vote', 'choice', 'dare'];
-const JOURNEY = { name: 'رحلة القعدة', tag: 'كل المراحل بالترتيب', c: '#d98a5f' };
+const JOURNEY = { name: 'رحلة القعدة', tag: 'كل المراحل بالترتيب', c: '#8B5E3C' };
 const MAX_PLAYERS = 12;
 
 // ═══════════════════════════════════════════════════════════
@@ -526,20 +556,42 @@ function renderModeHint() {
 
 function countOf(k) { return k === 'journey' ? ORDER.reduce((s, c) => s + BANK[c].length, 0) : BANK[k].length; }
 
+function iconSvg(key) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('fill', 'none');
+  s.setAttribute('stroke', 'currentColor');
+  s.setAttribute('stroke-width', '2');
+  s.setAttribute('stroke-linecap', 'round');
+  s.setAttribute('stroke-linejoin', 'round');
+  s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = ICON[key];
+  return s;
+}
+
 function renderStages() {
   const wrap = document.getElementById('stages');
   wrap.innerHTML = '';
-  const rows = [['journey', JOURNEY.name, JOURNEY.tag, JOURNEY.c, null]]
-    .concat(ORDER.map((k, i) => [k, CATS[k].name, CATS[k].tag, CATS[k].c, i + 1]));
-  rows.forEach(([k, name, tag, c, n]) => {
-    const b = mk('button', 'stage-row' + (selected === k ? ' on' : ''));
-    b.style.setProperty('--c', c);
-    b.appendChild(mk('span', 'num', n === null ? '∞' : String(n)));
-    const info = mk('span', 'stage-info');
-    info.appendChild(mk('div', 'stage-name', name));
-    info.appendChild(mk('div', 'stage-tag', tag));
-    b.appendChild(info);
-    b.appendChild(mk('span', 'count', countOf(k)));
+  const tiles = [['journey', JOURNEY]].concat(ORDER.map(k => [k, CATS[k]]));
+  tiles.forEach(([k, m]) => {
+    const on = selected === k;
+    const b = mk('button', 'tile' + (on ? ' on' : ''));
+    b.style.setProperty('--c', m.c);
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', String(on));
+
+    const top = mk('div', 'tile-top');
+    const ico = mk('span', 'tile-ico');
+    ico.appendChild(iconSvg(k));
+    top.appendChild(ico);
+    top.appendChild(mk('span', 'tile-count', countOf(k) + ' سؤال'));
+    b.appendChild(top);
+
+    const txt = mk('div', '');
+    txt.appendChild(mk('div', 'tile-name', m.name));
+    txt.appendChild(mk('div', 'tile-tag', m.tag));
+    b.appendChild(txt);
+
     b.onclick = () => { selected = k; renderStages(); };
     wrap.appendChild(b);
   });
